@@ -20,4 +20,4 @@ npm run dev
 
 ## Configuration
 
-Set `NEXT_PUBLIC_SITE_URL` in the deployment environment when the final domain is ready.
+Set `SITE_URL` (for example `https://anhhung.cv`) in the deployment environment. It defaults to `https://anhhung.cv` when unset.

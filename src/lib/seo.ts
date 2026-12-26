@@ -4,7 +4,8 @@ import { profile } from "@/data/profile";
 import { sameAsLinks } from "@/data/social";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://anhhung.cv";
+  (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL)?.replace(/\/$/, "") ||
+  "https://anhhung.cv";
 
 export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
