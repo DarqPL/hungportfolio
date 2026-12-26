@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { education } from "@/data/education";
 import { profile } from "@/data/profile";
 import { sameAsLinks } from "@/data/social";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://hungportfolio.dev";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://anhhung.cv";
 
 export function absoluteUrl(path = "/") {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -27,6 +28,17 @@ export const seoKeywords = [
   "Java Developer Vietnam",
 ];
 
+type MetadataImageInput =
+  | string
+  | {
+      url: string;
+      width?: number;
+      height?: number;
+      alt?: string;
+    };
+
+const defaultImageAlt = `${profile.asciiName} — Backend & Web3 Developer`;
+
 export function createMetadata({
   title,
   socialTitle,
@@ -38,10 +50,20 @@ export function createMetadata({
   socialTitle?: string;
   description?: string;
   path?: string;
-  image?: string;
+  image?: MetadataImageInput;
 } = {}): Metadata {
   const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(image);
+  const resolvedImage =
+    typeof image === "string"
+      ? { url: image, width: 1200, height: 630, alt: defaultImageAlt }
+      : {
+          url: image.url,
+          width: image.width ?? 1200,
+          height: image.height ?? 630,
+          alt: image.alt ?? defaultImageAlt,
+        };
+  const imageUrl = absoluteUrl(resolvedImage.url);
+  const socialTitleValue = socialTitle ?? `${profile.asciiName} — Backend & Web3 Developer`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -53,12 +75,8 @@ export function createMetadata({
     },
     authors: [{ name: profile.asciiName, url: SITE_URL }],
     creator: profile.asciiName,
-    icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon.ico",
-    },
     openGraph: {
-      title: socialTitle ?? `${profile.asciiName} — Backend & Web3 Developer`,
+      title: socialTitleValue,
       description,
       url,
       siteName: `${profile.asciiName} Portfolio`,
@@ -67,15 +85,15 @@ export function createMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${profile.asciiName} — Backend Developer`,
+          width: resolvedImage.width,
+          height: resolvedImage.height,
+          alt: resolvedImage.alt,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: socialTitle ?? `${profile.asciiName} — Backend & Web3 Developer`,
+      title: socialTitleValue,
       description,
       images: [imageUrl],
     },
@@ -89,6 +107,7 @@ export function personJsonLd() {
     name: profile.asciiName,
     alternateName: [profile.name, profile.handle, ...profile.seoNames],
     url: SITE_URL,
+    description: profile.summary,
     jobTitle: [profile.title, profile.secondaryTitle],
     email: `mailto:${profile.email}`,
     address: {
@@ -96,6 +115,11 @@ export function personJsonLd() {
       addressLocality: "Ho Chi Minh City",
       addressCountry: "VN",
     },
+    alumniOf: education.map((item) => ({
+      "@type": "CollegeOrUniversity",
+      name: item.school,
+    })),
+    knowsAbout: profile.preferredOpportunities,
     sameAs: sameAsLinks,
   };
 }

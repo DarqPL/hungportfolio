@@ -22,7 +22,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "Resume",
-    href: "https://drive.google.com/file/d/1GgJFJgQYiB_-rEruVj3VHNMNgf0QybfJ/view?usp=sharing",
+    href: "/Huynh-Anh-Hung-CV-EN.pdf",
     kind: "resume",
     external: true,
   },

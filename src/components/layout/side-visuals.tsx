@@ -43,9 +43,8 @@ function VisualSequence({ side }: { side: Side }) {
         alt=""
         fill
         sizes="(min-width: 1920px) 380px, (min-width: 1440px) 224px, (min-width: 768px) 96px, 0px"
-        loading="lazy"
+        loading="eager"
         decoding="async"
-        priority={false}
       />
       <Image
         className="side-visual__image side-visual__image--light"
@@ -53,9 +52,8 @@ function VisualSequence({ side }: { side: Side }) {
         alt=""
         fill
         sizes="(min-width: 1920px) 380px, (min-width: 1440px) 224px, (min-width: 768px) 96px, 0px"
-        loading="lazy"
+        loading="eager"
         decoding="async"
-        priority={false}
       />
     </div>
   );

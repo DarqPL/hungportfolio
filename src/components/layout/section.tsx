@@ -16,7 +16,7 @@ export function Section({ eyebrow, title, description, children, className = "",
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h2>
           {description ? <p className="max-w-xs text-sm leading-6 text-muted-foreground">{description}</p> : null}
         </div>
-        <div>{children}</div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );

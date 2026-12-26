@@ -2,16 +2,45 @@ import type { Project } from "@/data/projects";
 
 type ProjectActionsProps = {
   project: Project;
+  variant?: "default" | "compact";
 };
 
-export function ProjectActions({ project }: ProjectActionsProps) {
+export function ProjectActions({ project, variant = "default" }: ProjectActionsProps) {
+  const repositories =
+    project.repositoryLinks && project.repositoryLinks.length > 0
+      ? project.repositoryLinks
+      : project.repositoryUrl
+        ? [{ label: "Source code", href: project.repositoryUrl }]
+        : [];
+
   const links = [
-    project.repositoryUrl ? { label: "Repository", href: project.repositoryUrl } : null,
-    project.liveDemoUrl ? { label: "Live Demo", href: project.liveDemoUrl } : null,
-  ].filter((link): link is { label: string; href: string } => Boolean(link));
+    ...(project.liveDemoUrl
+      ? [{ label: "Live demo", href: project.liveDemoUrl, primary: true }]
+      : []),
+    ...repositories.map((repo) => ({ label: repo.label, href: repo.href, primary: false })),
+  ];
 
   if (links.length === 0) {
     return null;
+  }
+
+  if (variant === "compact") {
+    return (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    );
   }
 
   return (
@@ -22,7 +51,11 @@ export function ProjectActions({ project }: ProjectActionsProps) {
           href={link.href}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-10 items-center border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={
+            link.primary
+              ? "inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              : "inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          }
         >
           {link.label}
         </a>
