@@ -6,6 +6,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Projects",
+  socialTitle: "Projects — Huynh Anh Hung",
   description:
     "Projects by Huynh Anh Hung: LearnE, ConnectionApp, DeFi Banking, and D4C Clothing Shop — backend systems, AI, realtime communication, Web3, and microservices.",
   path: "/projects",

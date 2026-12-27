@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
+import { tools } from "@/data/tools";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,6 +18,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/tools"),
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/resume"),
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
   const projectRoutes = projects.map((project) => ({
@@ -26,6 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const toolRoutes = tools.map((tool) => ({
+    url: absoluteUrl(`/tools/${tool.slug}`),
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const noteRoutes = notes.map((note) => ({
     url: absoluteUrl(`/notes/${note.slug}`),
     lastModified: note.updatedAt ? new Date(note.updatedAt) : new Date(),
@@ -33,5 +53,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...noteRoutes];
+  return [...staticRoutes, ...projectRoutes, ...toolRoutes, ...noteRoutes];
 }

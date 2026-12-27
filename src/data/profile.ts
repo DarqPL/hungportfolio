@@ -11,9 +11,9 @@ export const profile = {
   preferredOpportunities: ["Java", "Spring Boot", "Backend", "Web3"],
   tagline: "Backend-focused developer building with Java, Spring Boot, and Web3.",
   summary:
-    "I build reliable backend systems and explore the decentralized web with a practical engineering mindset.",
+    "Final-year Software Engineering student building backend systems with Java and Spring Boot, and smart contracts with Solidity. I turn ideas into working products, from AI learning platforms to DeFi protocols.",
   about:
-    "I’m a backend-focused developer who enjoys exploring new technologies and turning what I learn into working applications. My main interests are Java, Spring Boot, backend systems, and Web3. I like digging into technical problems, learning independently, and moving projects from idea to completion without overcomplicating the process.",
+    "I’m a final-year Software Engineering student at Industrial University of Ho Chi Minh City, focused on Java, Spring Boot, backend systems, and Web3. I enjoy exploring new technologies and turning what I learn into working products — from AI-powered learning platforms and realtime chat apps to on-chain DeFi protocols. I like digging into technical problems, learning independently, and moving projects from idea to completion without overcomplicating the process.",
 } as const;
 
 export type Profile = typeof profile;

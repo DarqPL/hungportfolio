@@ -22,9 +22,9 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "Resume",
-    href: "/Huynh-Anh-Hung-CV-EN.pdf",
+    href: "/resume",
     kind: "resume",
-    external: true,
+    external: false,
   },
   {
     label: "Email",

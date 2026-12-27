@@ -25,13 +25,13 @@ export function SiteHeader() {
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {navigationItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -48,14 +48,12 @@ export function SiteHeader() {
             </a>
           ) : null}
           {resumeLink ? (
-            <a
+            <Link
               href={resumeLink.href}
-              target="_blank"
-              rel="noreferrer"
               className="border border-border bg-foreground px-3 py-2 font-mono text-xs uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Resume
-            </a>
+            </Link>
           ) : null}
         </div>
       </div>

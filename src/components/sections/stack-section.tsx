@@ -12,7 +12,7 @@ export function StackSection() {
       id="stack"
       eyebrow="06 / Stack"
       title="Technology Stack"
-      description="Grouped without artificial proficiency scores."
+      description="Languages, frameworks, and tools I use to build backend systems, AI features, and smart contracts."
     >
       <div className="overflow-hidden border border-border bg-card/30">
         {stackGroups.map((group, index) => (
