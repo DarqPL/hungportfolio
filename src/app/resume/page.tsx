@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
+import { DownloadResumeButton } from "@/components/resume/download-resume-button";
 import { profile } from "@/data/profile";
 import { createMetadata } from "@/lib/seo";
+
+const RESUME_PDF_PATH = "/Huynh-Anh-Hung-CV-EN.pdf";
+const RESUME_DRIVE_URL =
+  "https://drive.google.com/file/d/1GgJFJgQYiB_-rEruVj3VHNMNgf0QybfJ/view?usp=sharing";
 
 const resumePages = [
   {
@@ -50,15 +55,9 @@ export default function ResumePage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
+            <DownloadResumeButton href={RESUME_PDF_PATH} fileName="Huynh-Anh-Hung-CV-EN.pdf" />
             <a
-              href="/Huynh-Anh-Hung-CV-EN.pdf"
-              download="Huynh-Anh-Hung-CV-EN.pdf"
-              className="inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-xs uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Download PDF
-            </a>
-            <a
-              href="/Huynh-Anh-Hung-CV-EN.pdf"
+              href={RESUME_DRIVE_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

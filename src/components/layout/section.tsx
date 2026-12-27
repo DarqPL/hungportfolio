@@ -10,7 +10,7 @@ type SectionProps = ComponentPropsWithoutRef<"section"> & {
 
 export function Section({ eyebrow, title, description, children, className = "", ...props }: SectionProps) {
   return (
-    <section className={`border-t border-border/70 py-14 sm:py-18 ${className}`} {...props}>
+    <section className={`scroll-mt-16 border-t border-border/70 py-14 sm:py-18 ${className}`} {...props}>
       <Reveal>
         <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
           <div className="space-y-3">

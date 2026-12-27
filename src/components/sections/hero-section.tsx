@@ -9,7 +9,11 @@ const primaryActions = socialLinks.filter((link) =>
 
 export function HeroSection() {
   return (
-    <section className="relative py-14 sm:py-18 lg:py-20" aria-labelledby="hero-title">
+    <section
+      id="intro"
+      className="relative scroll-mt-16 py-14 sm:py-18 lg:py-20"
+      aria-labelledby="hero-title"
+    >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)] lg:items-center xl:grid-cols-[minmax(0,1fr)_430px]">
         <div className="space-y-7">
           <div className="hero-rise flex items-center gap-4" style={{ animationDelay: "40ms" }}>

@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/container";
+import { SectionIndex } from "@/components/layout/section-index";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { EducationSection } from "@/components/sections/education-section";
@@ -10,6 +11,7 @@ import { StackSection } from "@/components/sections/stack-section";
 export default function Home() {
   return (
     <main>
+      <SectionIndex />
       <Container>
         <HeroSection />
         <SelectedWorkSection />
