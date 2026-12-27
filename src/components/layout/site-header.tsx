@@ -18,7 +18,7 @@ export function SiteHeader() {
           <span className="grid size-8 place-items-center border border-border bg-card font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent">
             AH
           </span>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground sm:inline">
+          <span className="hidden font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground sm:inline">
             DarqPL
           </span>
         </Link>
@@ -28,7 +28,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {item.label}
             </Link>
@@ -42,7 +42,7 @@ export function SiteHeader() {
               href={githubLink.href}
               target="_blank"
               rel="noreferrer"
-              className="hidden font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+              className="hidden font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
             >
               GitHub
             </a>
@@ -50,7 +50,7 @@ export function SiteHeader() {
           {resumeLink ? (
             <Link
               href={resumeLink.href}
-              className="border border-border bg-foreground px-3 py-2 font-mono text-xs uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="border border-border bg-foreground px-3 py-2 font-mono text-xs uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Resume
             </Link>

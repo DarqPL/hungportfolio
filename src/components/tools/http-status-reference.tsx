@@ -108,7 +108,7 @@ export function HttpStatusReference() {
         </div>
       </div>
 
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
         {filtered.length} {filtered.length === 1 ? "status" : "statuses"}
       </p>
 
@@ -129,7 +129,7 @@ export function HttpStatusReference() {
         </ul>
       ) : (
         <div className="border border-dashed border-border bg-card/40 p-6 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             No status codes match your search.
           </p>
         </div>

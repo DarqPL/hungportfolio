@@ -17,8 +17,8 @@ export default function ProjectsPage() {
     <main>
       <Container className="py-14 sm:py-18">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-sm uppercase tracking-[0.3em] text-muted-foreground">02 / Work</p>
-          <h1 className="text-5xl font-semibold tracking-[-0.05em] text-foreground sm:text-7xl">
+          <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground">02 / Work</p>
+          <h1 className="text-5xl font-semibold tracking-[-0.035em] text-foreground sm:text-7xl">
             Projects
           </h1>
           <p className="text-lg leading-8 text-muted-foreground">

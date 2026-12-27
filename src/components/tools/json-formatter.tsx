@@ -73,12 +73,12 @@ export function JsonFormatter() {
         >
           Clear
         </ToolButton>
-        <label className="ml-auto flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <label className="ml-auto flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
           Indent
           <select
             value={indent}
             onChange={(event) => handleIndentChange(Number(event.target.value))}
-            className="border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="border border-border bg-background px-2 py-1.5 font-mono text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value={2}>2 spaces</option>
             <option value={4}>4 spaces</option>
@@ -92,7 +92,7 @@ export function JsonFormatter() {
         <ToolPanel>
           <div className="mb-3 flex items-center justify-between gap-3">
             <ToolLabel htmlFor="json-input">Input</ToolLabel>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
               {input.length} chars
             </span>
           </div>
@@ -125,13 +125,13 @@ export function JsonFormatter() {
             placeholder="Formatted JSON will appear here."
             className={cn(textareaClass, "h-72")}
           />
-          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="mt-2 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             {output ? `${output.split("\n").length} lines · ${output.length} chars` : "No output"}
           </p>
         </ToolPanel>
       </div>
 
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
         Tip: press Ctrl / ⌘ + Enter in the input to format.
       </p>
     </div>

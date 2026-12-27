@@ -21,10 +21,10 @@ export function StackSection() {
             className="grid gap-4 border-b border-border px-4 py-5 transition-colors last:border-b-0 hover:bg-secondary/35 sm:grid-cols-[180px_1fr] sm:items-start sm:px-5"
           >
             <div className="flex items-center gap-3">
-              <span className="grid size-7 shrink-0 place-items-center border border-border bg-background font-mono text-[10px] text-muted-foreground">
+              <span className="grid size-7 shrink-0 place-items-center border border-border bg-background font-mono text-xs text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 {group.label}
               </h3>
             </div>

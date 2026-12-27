@@ -13,12 +13,12 @@ export function SelectedWorkSection() {
     >
       <ProjectShowcase projects={featuredProjects} />
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
           {projects.length} projects · 2026
         </p>
         <Link
           href="/projects"
-          className="inline-flex min-h-10 items-center gap-2 border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-h-10 items-center gap-2 border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           All projects
           <span aria-hidden="true">→</span>

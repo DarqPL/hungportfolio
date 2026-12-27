@@ -40,7 +40,7 @@ export function AboutSection() {
                 item.accent ? "border-accent/40" : "border-border",
               )}
             >
-              <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 {item.accent ? (
                   <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                 ) : null}

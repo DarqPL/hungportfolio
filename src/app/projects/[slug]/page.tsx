@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <Container className="py-12 sm:py-16">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span aria-hidden="true">←</span>
           Back to selected work
@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <header className="mt-8 grid gap-8 lg:grid-cols-[1fr_300px] lg:items-end">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                 {String(currentIndex + 1).padStart(2, "0")} / {project.category}
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </span>
               <span>{project.period}</span>
             </div>
-            <h1 className="text-5xl font-semibold tracking-[-0.055em] text-foreground sm:text-7xl">
+            <h1 className="text-5xl font-semibold tracking-[-0.04em] text-foreground sm:text-7xl">
               {project.name}
             </h1>
             <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
@@ -129,7 +129,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               >
                 <h2
                   id="contribution-title"
-                  className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground"
                 >
                   My contribution
                 </h2>
@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   >
                     What it does
                   </h2>
-                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     {String(project.features.length).padStart(2, "0")} highlights
                   </span>
                 </div>
@@ -154,9 +154,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {project.features.map((feature, index) => (
                     <li
                       key={feature}
-                      className="grid grid-cols-[28px_1fr] gap-3 py-4 text-sm leading-6 text-muted-foreground sm:text-[15px]"
+                      className="grid grid-cols-[28px_1fr] gap-3 py-4 text-[15px] leading-7 text-muted-foreground sm:text-base"
                     >
-                      <span className="pt-0.5 font-mono text-[11px] text-accent-foreground">
+                      <span className="pt-0.5 font-mono text-xs text-accent-foreground">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span>{feature}</span>
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {project.architectureNotes.map((note) => (
                     <li
                       key={note}
-                      className="border-l border-border pl-4 text-sm leading-7 text-muted-foreground"
+                      className="border-l border-border pl-4 text-[15px] leading-7 text-muted-foreground"
                     >
                       {note}
                     </li>
@@ -193,40 +193,40 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <aside className="border border-border bg-card p-5 lg:sticky lg:top-24">
             <dl className="space-y-5 text-sm">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   Role
                 </dt>
                 <dd className="mt-1 text-foreground">{project.role}</dd>
               </div>
               {project.team ? (
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     Team
                   </dt>
                   <dd className="mt-1 text-foreground">{project.team}</dd>
                 </div>
               ) : null}
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   Period
                 </dt>
                 <dd className="mt-1 text-foreground">{project.period}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   Status
                 </dt>
                 <dd className="mt-1 text-foreground">{statusLabels[project.status]}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   Stack
                 </dt>
                 <dd className="mt-2 flex flex-wrap gap-1.5">
                   {project.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
+                      className="border border-border px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
                     >
                       {technology}
                     </span>
@@ -235,7 +235,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             </dl>
             <div className="mt-6 border-t border-border pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 Links
               </p>
               <div className="mt-3">
@@ -251,7 +251,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="mt-16 flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 Next project · {nextProject.category}
               </p>
               <Link
@@ -264,7 +264,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <Link
               href="/projects"
-              className="inline-flex min-h-10 shrink-0 items-center gap-2 self-start border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:self-auto"
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 self-start border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:self-auto"
             >
               All projects
             </Link>

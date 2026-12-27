@@ -20,8 +20,8 @@ export default function NotesPage() {
     <main>
       <Container className="py-14 sm:py-18">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-sm uppercase tracking-[0.3em] text-muted-foreground">Notes</p>
-          <h1 className="text-5xl font-semibold tracking-[-0.05em] text-foreground sm:text-7xl">
+          <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground">Notes</p>
+          <h1 className="text-5xl font-semibold tracking-[-0.035em] text-foreground sm:text-7xl">
             Technical Notes
           </h1>
           <p className="text-lg leading-8 text-muted-foreground">
@@ -42,7 +42,7 @@ export default function NotesPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/projects"
-                className="inline-flex min-h-10 items-center border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-10 items-center border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Browse projects
                 <span aria-hidden="true" className="ml-2">

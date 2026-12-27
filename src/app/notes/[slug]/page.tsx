@@ -52,10 +52,10 @@ export default async function NotePage({ params }: NotePageProps) {
       <JsonLd data={jsonLd} />
       <Container className="py-14 sm:py-18">
         <article className="max-w-3xl space-y-6">
-          <p className="font-mono text-sm uppercase tracking-[0.3em] text-muted-foreground">
+          <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground">
             {note.publishedAt ?? "Draft"}
           </p>
-          <h1 className="text-5xl font-semibold tracking-[-0.05em] text-foreground sm:text-7xl">
+          <h1 className="text-5xl font-semibold tracking-[-0.035em] text-foreground sm:text-7xl">
             {note.title}
           </h1>
           <p className="text-lg leading-8 text-muted-foreground">{note.description}</p>

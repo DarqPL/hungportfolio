@@ -57,7 +57,7 @@ export function HashGenerator() {
       <ToolPanel>
         <div className="mb-3 flex items-center justify-between gap-3">
           <ToolLabel htmlFor="hash-input">Text</ToolLabel>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             {text.length} chars
           </span>
         </div>
@@ -78,7 +78,7 @@ export function HashGenerator() {
           {ALGORITHMS.map((algorithm) => (
             <div key={algorithm} className="py-4 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   {algorithm}
                 </span>
                 <CopyButton value={hashes[algorithm] ?? ""} />
@@ -91,7 +91,7 @@ export function HashGenerator() {
         </div>
       </ToolPanel>
 
-      <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground">
+      <p className="font-mono text-xs uppercase leading-5 tracking-[0.1em] text-muted-foreground">
         Computed locally with the Web Crypto API · SHA-1 is for checksums only
       </p>
     </div>

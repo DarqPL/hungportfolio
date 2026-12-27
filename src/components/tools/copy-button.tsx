@@ -31,7 +31,7 @@ export function CopyButton({ value, label = "Copy", className }: CopyButtonProps
       disabled={!value}
       aria-live="polite"
       className={cn(
-        "inline-flex min-h-8 items-center gap-1.5 border border-border px-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-8 items-center gap-1.5 border border-border px-2.5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
     >

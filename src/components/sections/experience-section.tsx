@@ -21,14 +21,14 @@ export function ExperienceSection() {
                 {item.location ? ` · ${item.location}` : ""}
               </p>
               {item.summary ? (
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>
+                <p className="mt-3 text-[15px] leading-7 text-muted-foreground">{item.summary}</p>
               ) : null}
               {item.highlights?.length ? (
                 <ul className="mt-4 space-y-2">
                   {item.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex gap-3 text-sm leading-6 text-muted-foreground"
+                      className="flex gap-3 text-[15px] leading-7 text-muted-foreground"
                     >
                       <span
                         aria-hidden="true"
@@ -44,7 +44,7 @@ export function ExperienceSection() {
                   {item.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
+                      className="border border-border px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
                     >
                       {technology}
                     </span>
@@ -52,7 +52,7 @@ export function ExperienceSection() {
                 </div>
               ) : null}
             </div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground md:text-right">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground md:text-right">
               {item.period}
             </p>
           </article>

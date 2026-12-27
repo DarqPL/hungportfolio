@@ -33,7 +33,7 @@ export function ProjectActions({ project, variant = "default" }: ProjectActionsP
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {link.label}
             <span aria-hidden="true">↗</span>
@@ -53,8 +53,8 @@ export function ProjectActions({ project, variant = "default" }: ProjectActionsP
           rel="noreferrer"
           className={
             link.primary
-              ? "inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              : "inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              ? "inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-xs uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              : "inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           }
         >
           {link.label}

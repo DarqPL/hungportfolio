@@ -85,7 +85,7 @@ export function JwtDecoder() {
       <ToolPanel>
         <div className="mb-3 flex items-center justify-between gap-3">
           <ToolLabel htmlFor="jwt-input">Encoded token</ToolLabel>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             header.payload.signature
           </span>
         </div>
@@ -103,7 +103,7 @@ export function JwtDecoder() {
 
       {!token.trim() && !result.error ? (
         <div className="border border-dashed border-border bg-card/40 p-6 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             Paste a JWT above to decode its header and payload.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function JwtDecoder() {
             {exp !== null && isExpired !== null ? (
               <span
                 className={cn(
-                  "border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em]",
+                  "border px-2 py-1 font-mono text-xs uppercase tracking-[0.1em]",
                   isExpired
                     ? "border-destructive/50 text-destructive"
                     : "border-accent/40 text-accent-foreground",
@@ -155,13 +155,13 @@ export function JwtDecoder() {
               if (typeof raw !== "number") return null;
               return (
                 <div key={claim} className="min-w-0">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     {claim}
                   </dt>
                   <dd className="mt-1 font-mono text-xs leading-5 text-foreground">
                     {new Date(raw * 1000).toUTCString()}
                   </dd>
-                  <dd className="mt-1 font-mono text-[10px] text-muted-foreground">
+                  <dd className="mt-1 font-mono text-xs text-muted-foreground">
                     {raw}
                   </dd>
                 </div>
@@ -171,7 +171,7 @@ export function JwtDecoder() {
         </ToolPanel>
       ) : null}
 
-      <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground">
+      <p className="font-mono text-xs uppercase leading-5 tracking-[0.1em] text-muted-foreground">
         Decoded locally in your browser · signature is not verified
       </p>
     </div>

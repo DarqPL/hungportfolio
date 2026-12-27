@@ -84,23 +84,23 @@ export default async function ToolPage({ params }: ToolPageProps) {
       <Container className="py-12 sm:py-16">
         <Link
           href="/tools"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span aria-hidden="true">←</span>
           All tools
         </Link>
 
         <header className="mt-8 flex flex-col gap-5 border-b border-border pb-8">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
               Tool {String(currentIndex + 1).padStart(2, "0")} / {tool.category}
             </span>
-            <span className="border border-border px-2 py-0.5 text-[10px] text-foreground">
+            <span className="border border-border px-2 py-0.5 text-xs text-foreground">
               Runs in your browser
             </span>
           </div>
-          <h1 className="text-4xl font-semibold tracking-[-0.05em] text-foreground sm:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-[-0.035em] text-foreground sm:text-6xl">
             {tool.name}
           </h1>
           <p className="max-w-2xl text-lg leading-8 text-muted-foreground">{tool.description}</p>
@@ -117,7 +117,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
             </h2>
             <Link
               href="/tools"
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               View all →
             </Link>
@@ -129,7 +129,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
                 href={`/tools/${item.slug}`}
                 className="group border border-border bg-card/40 p-4 transition-colors hover:border-foreground/30 hover:bg-card/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   {item.category}
                 </p>
                 <p className="mt-1.5 font-medium text-foreground transition-colors group-hover:text-accent-foreground">

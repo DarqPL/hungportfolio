@@ -101,13 +101,13 @@ export function TimestampConverter() {
             Use now
           </ToolButton>
         </div>
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
           Seconds (10 digits) and milliseconds (13 digits) are detected automatically.
         </p>
       </ToolPanel>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-border bg-card/40 px-4 py-3 font-mono text-[11px] tracking-[0.04em] text-muted-foreground">
-        <span className="uppercase tracking-[0.16em]">Current time</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border border-border bg-card/40 px-4 py-3 font-mono text-xs tracking-[0.04em] text-muted-foreground">
+        <span className="uppercase tracking-[0.1em]">Current time</span>
         <span className="text-foreground">
           {now !== null ? new Date(now).toISOString() : "—"}
         </span>
@@ -124,7 +124,7 @@ export function TimestampConverter() {
                 key={row.label}
                 className="grid gap-1.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[170px_1fr_auto] sm:items-center sm:gap-4"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                   {row.label}
                 </span>
                 <span className="break-all font-mono text-xs leading-5 text-foreground">

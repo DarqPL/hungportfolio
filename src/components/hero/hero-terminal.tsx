@@ -27,16 +27,16 @@ export function HeroTerminal() {
             <span className="size-2.5 rounded-full border border-border bg-background" />
             <span className="size-2.5 rounded-full border border-border bg-background" />
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
             darqpl@portfolio — zsh
           </span>
-          <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-foreground sm:inline-flex">
+          <span className="hidden items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-accent-foreground sm:inline-flex">
             <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
             online
           </span>
         </div>
 
-        <div className="space-y-4 p-4 font-mono text-[11px] leading-5 sm:p-5 sm:text-xs sm:leading-6">
+        <div className="space-y-4 p-4 font-mono text-xs leading-5 sm:p-5 sm:text-[13px] sm:leading-6">
           <div className="terminal-line" style={{ animationDelay: "150ms" }}>
             <p className="text-foreground">
               <span className="text-accent-foreground">$</span>{" "}
@@ -95,7 +95,7 @@ export function HeroTerminal() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground sm:px-5">
           <span>Live</span>
           {liveProjects.map((project) => (
             <a

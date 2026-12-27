@@ -30,7 +30,7 @@ export default function ResumePage() {
       <Container className="py-12 sm:py-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span aria-hidden="true">←</span>
           Back home
@@ -38,10 +38,10 @@ export default function ResumePage() {
 
         <div className="mt-8 flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
           <div className="space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
               Resume
             </p>
-            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-foreground sm:text-5xl">
+            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
               {profile.asciiName}
             </h1>
             <p className="max-w-xl text-base leading-7 text-muted-foreground">
@@ -53,7 +53,7 @@ export default function ResumePage() {
             <a
               href="/Huynh-Anh-Hung-CV-EN.pdf"
               download="Huynh-Anh-Hung-CV-EN.pdf"
-              className="inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-10 items-center justify-center border border-foreground bg-foreground px-4 font-mono text-xs uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Download PDF
             </a>
@@ -61,7 +61,7 @@ export default function ResumePage() {
               href="/Huynh-Anh-Hung-CV-EN.pdf"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-10 items-center justify-center border border-border px-4 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Open PDF
             </a>

@@ -31,14 +31,14 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
         </Link>
 
         <div className="flex flex-1 flex-col justify-between gap-4 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
             <span>
               <span className="text-accent-foreground">{String(index + 1).padStart(2, "0")}</span> /
               Featured · {project.category}
             </span>
             <span>{project.period}</span>
           </div>
-          <h3 className="text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.05]">
+          <h3 className="text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.05]">
             <Link
               href={caseStudyHref}
               className="underline-offset-[6px] decoration-accent decoration-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -56,13 +56,13 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
 
         <div className="space-y-6">
           <ProjectMetrics metrics={project.metrics} compact />
-          <p className="font-mono text-[11px] uppercase leading-6 tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-xs uppercase leading-6 tracking-[0.1em] text-muted-foreground">
             {project.technologies.join(" · ")}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
               href={caseStudyHref}
-              className="inline-flex min-h-10 items-center justify-center gap-2 border border-foreground bg-foreground px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-10 items-center justify-center gap-2 border border-foreground bg-foreground px-4 font-mono text-xs uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Read case study
               <span aria-hidden="true">→</span>
@@ -96,7 +96,7 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-6">
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             <span>
               <span className="text-accent-foreground">{String(index + 1).padStart(2, "0")}</span> /{" "}
               {project.category}
@@ -111,13 +111,13 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
               {project.name}
             </Link>
           </h3>
-          <p className="text-sm leading-6 text-muted-foreground">{project.shortDescription}</p>
+          <p className="text-[15px] leading-7 text-muted-foreground">{project.shortDescription}</p>
         </div>
 
         <ProjectMetrics metrics={project.metrics} compact />
 
         <div className="mt-auto space-y-4 border-t border-border/70 pt-4">
-          <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.16em] text-muted-foreground">
+          <p className="font-mono text-xs uppercase leading-5 tracking-[0.1em] text-muted-foreground">
             {project.technologies.slice(0, 5).join(" · ")}
             {project.technologies.length > 5
               ? ` · +${project.technologies.length - 5}`
@@ -127,7 +127,7 @@ export function ProjectCard({ project, index, className }: ProjectCardProps) {
             <Link
               href={caseStudyHref}
               className={cn(
-                "inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-colors hover:text-accent",
+                "inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-foreground transition-colors hover:text-accent",
                 focusRing,
               )}
             >

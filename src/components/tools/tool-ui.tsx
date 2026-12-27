@@ -5,7 +5,7 @@ export const inputClass =
   "min-h-10 w-full min-w-0 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export const textareaClass =
-  "w-full resize-y border border-border bg-background p-3 font-mono text-xs leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[13px]";
+  "w-full resize-y border border-border bg-background p-3 font-mono text-[13px] leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm";
 
 export function ToolPanel({
   children,
@@ -32,7 +32,7 @@ export function ToolLabel({
     <label
       htmlFor={htmlFor}
       className={cn(
-        "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground",
+        "font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground",
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function ToolButton({ className, variant = "default", ...props }: ToolBut
     <button
       {...props}
       className={cn(
-        "inline-flex min-h-9 items-center justify-center gap-2 border px-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-9 items-center justify-center gap-2 border px-3 font-mono text-xs uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
         variant === "primary"
           ? "border-foreground bg-foreground text-background hover:bg-accent"
           : "border-border text-foreground hover:border-foreground",

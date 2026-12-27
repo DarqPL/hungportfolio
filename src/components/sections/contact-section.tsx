@@ -37,7 +37,7 @@ export function ContactSection() {
               </a>
             ))}
         </div>
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
           Ho Chi Minh City · GMT+7
         </p>
       </div>

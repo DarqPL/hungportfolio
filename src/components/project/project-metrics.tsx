@@ -17,7 +17,7 @@ export function ProjectMetrics({ metrics, compact = false, className }: ProjectM
       <dl className={cn("flex flex-wrap gap-x-6 gap-y-2.5", className)}>
         {metrics.map((metric) => (
           <div key={metric.label} className="flex min-w-0 flex-col-reverse gap-0.5">
-            <dt className="font-mono text-[10px] uppercase leading-4 tracking-[0.14em] text-muted-foreground">
+            <dt className="font-mono text-xs uppercase leading-4 tracking-[0.1em] text-muted-foreground">
               {metric.label}
             </dt>
             <dd className="text-lg font-semibold leading-none tracking-tight text-foreground tabular-nums">
@@ -40,10 +40,10 @@ export function ProjectMetrics({ metrics, compact = false, className }: ProjectM
             index < metrics.length - 1 && "sm:pr-6",
           )}
         >
-          <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             {metric.label}
           </dt>
-          <dd className="text-4xl font-semibold tracking-[-0.04em] text-foreground tabular-nums sm:text-5xl">
+          <dd className="text-4xl font-semibold tracking-[-0.03em] text-foreground tabular-nums sm:text-5xl">
             {metric.value}
           </dd>
         </div>

@@ -28,23 +28,23 @@ export function HeroSection() {
               />
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="inline-flex items-center gap-2 border px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] status-badge">
+              <span className="inline-flex items-center gap-2 border px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] status-badge">
                 <span className="size-1.5 rounded-full status-badge__dot" aria-hidden="true" />
                 {profile.status}
               </span>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 HCM · Java · Backend · Web3
               </span>
             </div>
           </div>
 
           <div className="hero-rise space-y-5" style={{ animationDelay: "110ms" }}>
-            <p className="font-mono text-sm uppercase tracking-[0.3em] text-muted-foreground">
+            <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted-foreground">
               01 / Intro
             </p>
             <h1
               id="hero-title"
-              className="max-w-4xl text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-foreground sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="max-w-4xl text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               {profile.asciiName} — Backend Developer
             </h1>

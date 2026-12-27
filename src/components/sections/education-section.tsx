@@ -17,13 +17,13 @@ export function EducationSection() {
                 {[item.degree, item.field].filter(Boolean).join(" · ")}
               </p>
               {item.relevantAreas?.length ? (
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
                   {item.relevantAreas.join(" / ")}
                 </p>
               ) : null}
             </div>
             {item.period ? (
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground md:text-right">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground md:text-right">
                 {item.period}
               </p>
             ) : null}
