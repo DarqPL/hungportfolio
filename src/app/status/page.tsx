@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
+import { Suspense } from "react";
 import { Container } from "@/components/layout/container";
-import { StatusDashboard } from "@/components/status/status-dashboard";
+import {
+  StatusDashboard,
+  StatusDashboardSkeleton,
+} from "@/components/status/status-dashboard";
+import { getStatus } from "@/lib/health";
 import { createMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createMetadata({
   title: "Status",
@@ -10,6 +18,19 @@ export const metadata: Metadata = createMetadata({
     "Live health checks for projects by Huynh Anh Hung: Bot Lịch Âm & Nhắc Giỗ, LearnE, ConnectionApp, DeFi Banking, and D4C Clothing Shop.",
   path: "/status",
 });
+
+async function StatusContent() {
+  let initialData = null;
+  try {
+    const result = await getStatus({
+      onStale: (refresh) => after(refresh),
+    });
+    initialData = result.data;
+  } catch {
+    initialData = null;
+  }
+  return <StatusDashboard initialData={initialData} />;
+}
 
 export default function StatusPage() {
   return (
@@ -23,14 +44,17 @@ export default function StatusPage() {
             Health Dashboard
           </h1>
           <p className="text-lg leading-8 text-muted-foreground">
-            Live checks against the public URLs of my deployed projects. Bot Lịch Âm &amp; Nhắc Giỗ
-            reports its own Gatus checks — API health, landing page, PostgreSQL, and TLS certificate —
-            while the rest are probed directly. Red means down, not necessarily abandoned.
+            Live checks against both the frontend and the backend of my deployed projects. Bot
+            Lịch Âm &amp; Nhắc Giỗ reports its own Gatus checks, while LearnE and ConnectionApp only
+            count as healthy when their web frontend and API both respond. Red means down, not
+            necessarily abandoned.
           </p>
         </div>
 
         <div className="mt-12">
-          <StatusDashboard />
+          <Suspense fallback={<StatusDashboardSkeleton />}>
+            <StatusContent />
+          </Suspense>
         </div>
       </Container>
     </main>

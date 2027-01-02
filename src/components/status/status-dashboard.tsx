@@ -11,6 +11,8 @@ import type {
 import { cn } from "@/lib/utils";
 
 const REFRESH_INTERVAL_MS = 60_000;
+const STALE_FOLLOW_UP_MS = 2_000;
+const MAX_STALE_FOLLOW_UPS = 3;
 
 const stateLabels: Record<ServiceState, string> = {
   operational: "Operational",
@@ -60,6 +62,10 @@ function checkGridClass(count: number) {
   return "sm:grid-cols-2 lg:grid-cols-4";
 }
 
+function failureText(project: ProjectHealthStatus) {
+  return project.message ? `${project.name} — ${project.message}` : project.name;
+}
+
 function summaryFor(data: StatusResponse) {
   const monitored = data.projects.filter((project) => project.state !== "unmonitored");
   const down = monitored.filter((project) => project.state === "down");
@@ -67,11 +73,12 @@ function summaryFor(data: StatusResponse) {
   const healthy = monitored.length - down.length - degraded.length;
 
   if (data.overall === "down") {
+    const troubled = [...down, ...degraded];
     return {
       title: `${down.length} of ${monitored.length} ${
         down.length === 1 ? "service is" : "services are"
       } down`,
-      detail: down.map((project) => project.name).join(", "),
+      detail: troubled.map(failureText).join(" · "),
     };
   }
 
@@ -80,9 +87,7 @@ function summaryFor(data: StatusResponse) {
       title: `${degraded.length} of ${monitored.length} ${
         degraded.length === 1 ? "service is" : "services are"
       } degraded`,
-      detail: degraded
-        .map((project) => `${project.name}: ${project.message ?? "some checks are failing"}`)
-        .join(" · "),
+      detail: degraded.map(failureText).join(" · "),
     };
   }
 
@@ -136,6 +141,11 @@ function CheckCell({ check }: { check: HealthCheck }) {
         />
       </div>
       <p className="mt-2 text-sm font-medium leading-5 text-foreground">{check.name}</p>
+      {!check.ok && check.detail ? (
+        <p className="mt-1.5 break-words text-xs leading-5 text-[var(--health-down-text)]">
+          {check.detail}
+        </p>
+      ) : null}
       <dl className="mt-3 space-y-1.5 text-xs">
         <div className="flex items-baseline justify-between gap-2">
           <dt className="text-muted-foreground">Status</dt>
@@ -174,12 +184,54 @@ function CheckCell({ check }: { check: HealthCheck }) {
   );
 }
 
-function GatusCard({ project, index }: { project: ProjectHealthStatus; index: number }) {
-  const description =
-    project.source === "gatus"
-      ? "Live checks from the bot's own status page — webhook health, landing page, PostgreSQL, and TLS certificate."
-      : "Status history is unavailable right now; this is a direct probe of the bot's health endpoint.";
+function CheckRow({ check }: { check: HealthCheck }) {
+  const meta = [
+    check.statusCode !== null ? `HTTP ${check.statusCode}` : null,
+    check.responseTimeMs !== null ? formatLatency(check.responseTimeMs) : null,
+  ]
+    .filter((part): part is string => part !== null)
+    .join(" · ");
 
+  return (
+    <li className="flex items-start justify-between gap-3 py-3">
+      <div className="flex min-w-0 items-start gap-2.5">
+        <span
+          className={cn(
+            "mt-1.5 size-1.5 shrink-0 rounded-full",
+            check.ok ? stateDotClass.operational : stateDotClass.down,
+          )}
+          aria-hidden="true"
+        />
+        <div className="min-w-0">
+          <p className="text-sm font-medium leading-5 text-foreground">{check.name}</p>
+          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+            {check.group}
+          </p>
+          {!check.ok && check.detail ? (
+            <p className="mt-1 break-words text-xs leading-5 text-[var(--health-down-text)]">
+              {check.detail}
+            </p>
+          ) : null}
+        </div>
+      </div>
+      <div className="shrink-0 text-right font-mono text-xs">
+        <p
+          className={cn(
+            "uppercase tracking-[0.08em]",
+            check.ok ? "text-[var(--status-text)]" : "text-[var(--health-down-text)]",
+          )}
+        >
+          {check.ok ? "Up" : "Down"}
+        </p>
+        <p className="mt-0.5 whitespace-nowrap text-muted-foreground tabular-nums">
+          {meta || "—"}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+function GatusCard({ project, index }: { project: ProjectHealthStatus; index: number }) {
   return (
     <article className="overflow-hidden border border-border bg-card/40">
       <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
@@ -198,7 +250,7 @@ function GatusCard({ project, index }: { project: ProjectHealthStatus; index: nu
             <span aria-hidden="true" className="text-border">
               /
             </span>
-            <span>{project.source === "gatus" ? "Gatus checks" : "Direct health check"}</span>
+            <span>Gatus checks</span>
           </div>
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             <Link
@@ -208,7 +260,10 @@ function GatusCard({ project, index }: { project: ProjectHealthStatus; index: nu
               {project.name}
             </Link>
           </h2>
-          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+            Live checks from the bot&apos;s own status page — webhook health, landing page,
+            PostgreSQL, and TLS certificate.
+          </p>
         </div>
         <StateBadge state={project.state} />
       </div>
@@ -252,15 +307,12 @@ function GatusCard({ project, index }: { project: ProjectHealthStatus; index: nu
 }
 
 function ServiceCard({ project }: { project: ProjectHealthStatus }) {
-  const description =
-    project.message ??
+  const note =
     project.statusNote ??
-    (project.state === "operational"
-      ? `Responding at ${project.url ? formatHost(project.url) : "its public URL"}.`
-      : "No details reported.");
+    (project.state === "operational" && project.message ? project.message : null);
 
   return (
-    <article className="flex flex-col justify-between gap-5 border border-border bg-card/40 p-5">
+    <article className="flex h-full flex-col gap-5 border border-border bg-card/40 p-5">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <span className="min-h-8 font-mono text-xs uppercase leading-4 tracking-[0.1em] text-muted-foreground">
@@ -277,35 +329,18 @@ function ServiceCard({ project }: { project: ProjectHealthStatus }) {
               {project.name}
             </Link>
           </h3>
-          <p className="text-sm leading-6 text-muted-foreground">{description}</p>
-          {project.statusNote && project.message ? (
-            <p className="text-xs leading-5 text-muted-foreground">{project.statusNote}</p>
-          ) : null}
+          {note ? <p className="text-sm leading-6 text-muted-foreground">{note}</p> : null}
         </div>
       </div>
 
-      <div className="space-y-4">
-        <dl className="grid grid-cols-3 gap-x-4 gap-y-1 border-t border-border/70 pt-4 font-mono text-xs uppercase tracking-[0.1em]">
-          <div>
-            <dt className="text-muted-foreground">Latency</dt>
-            <dd className="mt-1 text-sm normal-case tracking-normal text-foreground tabular-nums">
-              {formatLatency(project.latencyMs)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">HTTP</dt>
-            <dd className="mt-1 text-sm normal-case tracking-normal text-foreground tabular-nums">
-              {project.httpStatus ?? "—"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">Checked</dt>
-            <dd className="mt-1 text-sm normal-case tracking-normal text-foreground tabular-nums">
-              {formatTime(project.checkedAt)}
-            </dd>
-          </div>
-        </dl>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.1em]">
+      <ul className="divide-y divide-border/70 border-y border-border/70">
+        {project.checks.map((check) => (
+          <CheckRow key={check.name} check={check} />
+        ))}
+      </ul>
+
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.1em]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {project.url ? (
             <ExternalAnchor href={project.url}>{formatHost(project.url)}</ExternalAnchor>
           ) : null}
@@ -316,6 +351,7 @@ function ServiceCard({ project }: { project: ProjectHealthStatus }) {
             Case study <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <span className="text-muted-foreground">Checked {formatTime(project.checkedAt)}</span>
       </div>
     </article>
   );
@@ -335,7 +371,7 @@ function PulseDot({ state }: { state: ServiceState }) {
   );
 }
 
-function LoadingState() {
+export function StatusDashboardSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-live="polite">
       <div className="flex items-center gap-3 border border-border bg-card/40 p-5 sm:p-6">
@@ -355,7 +391,7 @@ function LoadingState() {
         {[0, 1, 2].map((item) => (
           <div
             key={item}
-            className="h-48 animate-pulse border border-border bg-card/40 motion-reduce:animate-none"
+            className="h-56 animate-pulse border border-border bg-card/40 motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -389,25 +425,37 @@ function ErrorState({ message, onRetry }: { message: string | null; onRetry: () 
 }
 
 type FetchOutcome =
-  | { requestId: number; ok: true; data: StatusResponse }
+  | { requestId: number; ok: true; data: StatusResponse; cacheState: string | null }
   | { requestId: number; ok: false; error: string };
 
-export function StatusDashboard() {
-  const [data, setData] = useState<StatusResponse | null>(null);
+type StatusDashboardProps = {
+  /** Server-rendered snapshot so the first paint already has results. */
+  initialData?: StatusResponse | null;
+};
+
+export function StatusDashboard({ initialData = null }: StatusDashboardProps) {
+  const [data, setData] = useState<StatusResponse | null>(initialData);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialData);
   const [refreshing, setRefreshing] = useState(false);
   const requestIdRef = useRef(0);
 
-  const fetchStatus = useCallback(async (): Promise<FetchOutcome> => {
+  const requestStatus = useCallback(async (force: boolean): Promise<FetchOutcome> => {
     const requestId = ++requestIdRef.current;
     try {
-      const response = await fetch("/api/status", { cache: "no-store" });
+      const response = await fetch(force ? "/api/status?refresh=1" : "/api/status", {
+        cache: "no-store",
+      });
       if (!response.ok) {
         throw new Error(`Request failed with HTTP ${response.status}`);
       }
       const next = (await response.json()) as StatusResponse;
-      return { requestId, ok: true, data: next };
+      return {
+        requestId,
+        ok: true,
+        data: next,
+        cacheState: response.headers.get("x-status-cache"),
+      };
     } catch (cause) {
       return {
         requestId,
@@ -428,21 +476,28 @@ export function StatusDashboard() {
     setLoading(false);
   }, []);
 
-  const refresh = useCallback(async () => {
-    setRefreshing(true);
-    try {
-      const outcome = await fetchStatus();
-      applyOutcome(outcome);
-    } finally {
-      setRefreshing(false);
-    }
-  }, [applyOutcome, fetchStatus]);
-
   useEffect(() => {
     let active = true;
+    let staleFollowUps = 0;
+    let followUpTimer: number | null = null;
+
     const check = () => {
-      void fetchStatus().then((outcome) => {
-        if (active) applyOutcome(outcome);
+      void requestStatus(false).then((outcome) => {
+        if (!active) return;
+        applyOutcome(outcome);
+        if (!outcome.ok) return;
+
+        if (outcome.cacheState === "stale") {
+          if (staleFollowUps < MAX_STALE_FOLLOW_UPS && followUpTimer === null) {
+            staleFollowUps += 1;
+            followUpTimer = window.setTimeout(() => {
+              followUpTimer = null;
+              if (active) check();
+            }, STALE_FOLLOW_UP_MS);
+          }
+        } else {
+          staleFollowUps = 0;
+        }
       });
     };
 
@@ -456,12 +511,23 @@ export function StatusDashboard() {
     return () => {
       active = false;
       window.clearInterval(interval);
+      if (followUpTimer !== null) window.clearTimeout(followUpTimer);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [applyOutcome, fetchStatus]);
+  }, [applyOutcome, requestStatus]);
+
+  const refresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      const outcome = await requestStatus(true);
+      applyOutcome(outcome);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [applyOutcome, requestStatus]);
 
   if (loading && !data) {
-    return <LoadingState />;
+    return <StatusDashboardSkeleton />;
   }
 
   if (!data) {
@@ -477,9 +543,9 @@ export function StatusDashboard() {
   }
 
   const summary = summaryFor(data);
-  const detailed = data.projects.filter((project) => project.checks.length > 1);
-  const simple = data.projects.filter(
-    (project) => project.state !== "unmonitored" && project.checks.length <= 1,
+  const gatusProjects = data.projects.filter((project) => project.source === "gatus");
+  const otherProjects = data.projects.filter(
+    (project) => project.state !== "unmonitored" && project.source !== "gatus",
   );
   const unmonitored = data.projects.filter((project) => project.state === "unmonitored");
 
@@ -492,7 +558,9 @@ export function StatusDashboard() {
             <p className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {summary.title}
             </p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{summary.detail}</p>
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
+              {summary.detail}
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 sm:justify-end">
@@ -519,7 +587,7 @@ export function StatusDashboard() {
         </p>
       ) : null}
 
-      {detailed.map((project) => (
+      {gatusProjects.map((project) => (
         <GatusCard
           key={project.slug}
           project={project}
@@ -527,9 +595,14 @@ export function StatusDashboard() {
         />
       ))}
 
-      {simple.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {simple.map((project) => (
+      {otherProjects.length > 0 ? (
+        <div
+          className={cn(
+            "grid gap-4 sm:grid-cols-2",
+            otherProjects.length !== 4 && "lg:grid-cols-3",
+          )}
+        >
+          {otherProjects.map((project) => (
             <ServiceCard key={project.slug} project={project} />
           ))}
         </div>
@@ -556,9 +629,9 @@ export function StatusDashboard() {
       ) : null}
 
       <p className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
-        Bot Lịch Âm &amp; Nhắc Giỗ numbers come from its own Gatus status page; other projects are
-        probed from this site&apos;s server at their public URL. Results refresh automatically every
-        60 seconds.
+        Bot Lịch Âm &amp; Nhắc Giỗ numbers come from its own Gatus status page. The other projects
+        are checked end to end — web frontend plus backend API probes — from this site&apos;s
+        server. Results refresh automatically every 60 seconds and are cached for speed.
       </p>
     </div>
   );
