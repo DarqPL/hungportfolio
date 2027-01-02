@@ -86,6 +86,14 @@
   --status-border: oklch(0.7 0.15 155 / 0.35);
   --status-dot: oklch(0.72 0.18 155);
   --status-text: oklch(0.88 0.08 155);
+  --health-degraded-background: oklch(0.24 0.06 75 / 0.4);
+  --health-degraded-border: oklch(0.78 0.14 75 / 0.45);
+  --health-degraded-text: oklch(0.9 0.08 80);
+  --health-degraded-dot: oklch(0.8 0.15 80);
+  --health-down-background: oklch(0.24 0.08 25 / 0.38);
+  --health-down-border: oklch(0.64 0.19 25 / 0.5);
+  --health-down-text: oklch(0.87 0.08 25);
+  --health-down-dot: oklch(0.68 0.2 25);
 }
 
 .light {
@@ -112,6 +120,14 @@
   --status-border: oklch(0.62 0.15 155 / 0.6);
   --status-dot: oklch(0.47 0.16 155);
   --status-text: oklch(0.25 0.11 155);
+  --health-degraded-background: oklch(0.95 0.05 85);
+  --health-degraded-border: oklch(0.72 0.13 75 / 0.55);
+  --health-degraded-text: oklch(0.42 0.11 65);
+  --health-degraded-dot: oklch(0.63 0.15 70);
+  --health-down-background: oklch(0.95 0.035 25);
+  --health-down-border: oklch(0.6 0.19 25 / 0.5);
+  --health-down-text: oklch(0.45 0.17 25);
+  --health-down-dot: oklch(0.55 0.2 25);
 }
 
 @layer base {
@@ -163,6 +179,38 @@
   }
   .status-badge__dot {
     background: var(--status-dot);
+  }
+  .health-badge {
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  .health-badge__dot {
+    background: var(--muted-foreground);
+  }
+  .health-badge--operational {
+    background: var(--status-background);
+    border-color: var(--status-border);
+    color: var(--status-text);
+  }
+  .health-badge--operational .health-badge__dot {
+    background: var(--status-dot);
+  }
+  .health-badge--degraded {
+    background: var(--health-degraded-background);
+    border-color: var(--health-degraded-border);
+    color: var(--health-degraded-text);
+  }
+  .health-badge--degraded .health-badge__dot {
+    background: var(--health-degraded-dot);
+  }
+  .health-badge--down {
+    background: var(--health-down-background);
+    border-color: var(--health-down-border);
+    color: var(--health-down-text);
+  }
+  .health-badge--down .health-badge__dot {
+    background: var(--health-down-dot);
   }
   .theme-toggle__sun {
     display: none;

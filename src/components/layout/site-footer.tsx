@@ -20,6 +20,12 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Link
+              href="/status"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Status
+            </Link>
+            <Link
               href="/tools"
               className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >

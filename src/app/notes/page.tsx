@@ -36,8 +36,8 @@ export default function NotesPage() {
               Notes are on the way.
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
-              I&apos;m writing up lessons from LearnE, ConnectionApp, DeFi Banking, and D4C
-              Clothing Shop. New posts will appear here as they are ready.
+              I&apos;m writing up lessons from Bot Lịch Âm &amp; Nhắc Giỗ, LearnE, ConnectionApp, DeFi
+              Banking, and D4C Clothing Shop. New posts will appear here as they are ready.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

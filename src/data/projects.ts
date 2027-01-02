@@ -17,6 +17,17 @@ export type ProjectMetric = {
   label: string;
 };
 
+export type ProjectHealth = {
+  /** URL probed for a simple uptime check. Defaults to liveDemoUrl. */
+  url?: string;
+  /** Public JSON health endpoint used when the status API is unavailable. */
+  healthUrl?: string;
+  /** Gatus-compatible status API exposing per-check history. */
+  gatusApiUrl?: string;
+  /** Human-readable status page. */
+  statusPageUrl?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -26,6 +37,7 @@ export type Project = {
   year: string;
   period: string;
   status: ProjectStatus;
+  statusNote?: string;
   role: string;
   team?: string;
   contribution?: string;
@@ -36,6 +48,9 @@ export type Project = {
   repositoryUrl?: string;
   repositoryLinks?: ProjectLink[];
   liveDemoUrl?: string;
+  liveDemoLabel?: string;
+  extraLinks?: ProjectLink[];
+  health?: ProjectHealth;
   coverImage?: ProjectMedia;
   ogImage?: string;
   gallery?: ProjectMedia[];
@@ -45,6 +60,78 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "zalo-lich-am",
+    name: "Bot Lịch Âm & Nhắc Giỗ",
+    category: "Zalo Bot · Lunar Calendar",
+    shortDescription:
+      "A production Zalo bot for the Vietnamese lunar calendar: today's date, solar ↔ lunar conversion, Tết countdown, and yearly giỗ reminders at 07:00.",
+    longDescription:
+      "Bot Lịch Âm & Nhắc Giỗ is a Zalo bot built on the official Zalo Bot Platform and running as a single Spring Boot service on a small VPS. It handles lunar calendar lookups through /homnay, /doi, and /tet, and stores yearly giỗ reminders per chat, delivering them at 07:00 ICT the day before and on the day — behind an idempotent webhook, a transactional outbox, and a monthly quota ledger sized for Zalo's free tier.",
+    year: "2027",
+    period: "Jan 2027",
+    status: "shipped",
+    role: "Solo Developer",
+    team: "Solo",
+    contribution:
+      "Designed, built, deployed, and documented the whole project: the Spring Boot bot, lunar calendar engine, PostgreSQL schema, outbox and quota pipeline, Gatus status page, encrypted backups, and runbook.",
+    technologies: [
+      "Java 21",
+      "Spring Boot 4",
+      "PostgreSQL 17",
+      "Flyway",
+      "Spring JDBC",
+      "Docker",
+      "Caddy",
+      "Gatus",
+      "Prometheus",
+      "GitHub Actions",
+      "Testcontainers",
+      "Zalo Bot API",
+    ],
+    features: [
+      "Lunar calendar commands: /homnay for today's lunar date and can chi, /doi for solar ↔ lunar conversion, and /tet for the Tết countdown.",
+      "Yearly giỗ reminders (/gio) stored per chat and sent at 07:00 ICT the day before and on the day; day 30 falls back to day 29 in a short month.",
+      "Works in private chats and Zalo groups, with a one-time welcome and command menu on first contact and friendly menu replies for non-commands.",
+      "Quota-aware delivery: a 3,000-messages-per-month ledger, retries with backoff (1m → 6h), Retry-After handling on 429s, and dead-letter after 6 attempts.",
+      "Idempotent webhook ingestion: secret-token verification and unique event ids, so Zalo retries never produce duplicate replies.",
+      "Production operations: Docker Compose on a Singapore VPS, automatic TLS, a Gatus uptime status page, Prometheus metrics, and nightly encrypted backups with a tested restore.",
+    ],
+    architectureNotes: [
+      "One Spring Boot 4 service on Java 21 with PostgreSQL 17, Flyway, virtual threads, and Spring JDBC — deliberately a single JVM on a small VPS.",
+      "Inbound path: webhook → constant-time secret check → one transaction that dedupes event_id, upserts the user, computes the reply, and enqueues it. No Zalo call runs inside the request.",
+      "Outbox worker polls every 2 seconds, claims rows with FOR UPDATE SKIP LOCKED, reserves a quota unit, sends through RestClient, and either marks SENT or refunds and retries.",
+      "Reminder scheduler runs at 07:00 Asia/Ho_Chi_Minh; every date decision uses an injected Clock and Hồ Ngọc Đức's lunar algorithm, covered by Tết, leap-month, day-30, and round-trip tests.",
+      "No Redis, message broker, Quartz, or Kubernetes: the PostgreSQL outbox and quota ledger are enough for 50 users and 3,000 messages a month on the free tier.",
+      "Ops: GitHub Actions CI with Testcontainers integration tests, Gatus checks for health, landing page, TLS, and PostgreSQL, plus age-encrypted nightly backups copied to Google Drive.",
+    ],
+    metrics: [
+      { value: "7", label: "bot commands" },
+      { value: "50", label: "tests passing" },
+      { value: "3,000", label: "monthly message quota" },
+    ],
+    repositoryUrl: "https://github.com/DarqPL/zalo-lich-am",
+    liveDemoUrl: "https://bot.zaloplatforms.com/bots/2990532450412112922",
+    liveDemoLabel: "Open in Zalo",
+    extraLinks: [
+      { label: "Landing page", href: "https://licham.connection-app.online" },
+      { label: "Status page", href: "https://statuslicham.connection-app.online" },
+    ],
+    health: {
+      url: "https://licham.connection-app.online",
+      healthUrl: "https://licham.connection-app.online/actuator/health",
+      gatusApiUrl: "https://statuslicham.connection-app.online/api/v1/endpoints/statuses",
+      statusPageUrl: "https://statuslicham.connection-app.online",
+    },
+    coverImage: {
+      src: "/images/projects/zalo-lich-am.webp",
+      alt: "Bot Lịch Âm & Nhắc Giỗ landing page with a Zalo-blue header, bot avatar, and a QR code to open the bot",
+      width: 1600,
+      height: 1000,
+    },
+    ogImage: "/images/projects/og/zalo-lich-am.jpg",
+    featured: true,
+  },
+  {
     slug: "learne",
     name: "LearnE",
     category: "AI Learning Platform",
@@ -53,8 +140,9 @@ export const projects: Project[] = [
     longDescription:
       "LearnE is an English-learning platform for students, teachers, and administrators, built around a Spring Boot backend and a dedicated Python AI service. It covers placement assessment, personalised learning paths, grammar checks, an AI tutor, teacher-authored courses, content moderation, and subscription payments.",
     year: "2026",
-    period: "Aug 2026 – Present",
-    status: "in-progress",
+    period: "Aug 2026 – Dec 2026",
+    status: "archived",
+    statusNote: "Completed capstone — no longer maintained.",
     role: "Backend & AI Engineer",
     team: "2 developers",
     contribution:

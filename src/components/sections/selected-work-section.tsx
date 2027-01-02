@@ -9,12 +9,12 @@ export function SelectedWorkSection() {
       id="work"
       eyebrow="02 / Work"
       title="Selected Work"
-      description="Four projects across AI-powered learning, realtime communication, Web3 banking, and event-driven commerce."
+      description="Five projects across production bots, AI-powered learning, realtime communication, Web3 banking, and event-driven commerce."
     >
       <ProjectShowcase projects={featuredProjects} />
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-          {projects.length} projects · 2026
+          {projects.length} projects · 2026 – 2027
         </p>
         <Link
           href="/projects"

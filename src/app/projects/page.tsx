@@ -8,7 +8,7 @@ export const metadata: Metadata = createMetadata({
   title: "Projects",
   socialTitle: "Projects — Huynh Anh Hung",
   description:
-    "Projects by Huynh Anh Hung: LearnE, ConnectionApp, DeFi Banking, and D4C Clothing Shop — backend systems, AI, realtime communication, Web3, and microservices.",
+    "Projects by Huynh Anh Hung: Bot Lịch Âm & Nhắc Giỗ, LearnE, ConnectionApp, DeFi Banking, and D4C Clothing Shop — production bots, backend systems, AI, realtime communication, Web3, and microservices.",
   path: "/projects",
 });
 
@@ -22,9 +22,9 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="text-lg leading-8 text-muted-foreground">
-            Four products built end to end — an AI English learning platform, a realtime
-            communication suite, an on-chain banking protocol, and an event-driven
-            e-commerce system.
+            Five products built end to end — a production Zalo bot for the Vietnamese lunar
+            calendar, an AI English learning platform, a realtime communication suite, an on-chain
+            banking protocol, and an event-driven e-commerce system.
           </p>
         </div>
 
