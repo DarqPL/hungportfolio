@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 const nowItems = [
   {
-    label: "Currently building",
-    value: "LearnE — an AI-powered English learning platform",
+    label: "Latest project",
+    value: "Bot Lịch Âm & Nhắc Giỗ — a Zalo bot for the Vietnamese lunar calendar and giỗ reminders",
     accent: true,
   },
   {

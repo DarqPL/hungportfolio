@@ -102,7 +102,19 @@ export function SectionIndex() {
           })}
         </ol>
 
-        <div className="mt-3 border-t border-border/70 pt-2.5">
+        <div className="mt-3 space-y-0.5 border-t border-border/70 pt-2.5">
+          <Link
+            href="/status"
+            title="Status"
+            aria-label="Status"
+            className="flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-[1440px]:justify-between min-[1440px]:px-1"
+          >
+            <span className="hidden min-[1440px]:inline">Status</span>
+            <span aria-hidden="true" className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-accent" />
+              <span>↗</span>
+            </span>
+          </Link>
           <Link
             href="/tools"
             title="Tools"

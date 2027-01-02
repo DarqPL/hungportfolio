@@ -15,8 +15,19 @@ export function ProjectActions({ project, variant = "default" }: ProjectActionsP
 
   const links = [
     ...(project.liveDemoUrl
-      ? [{ label: "Live demo", href: project.liveDemoUrl, primary: true }]
+      ? [
+          {
+            label: project.liveDemoLabel ?? "Live demo",
+            href: project.liveDemoUrl,
+            primary: true,
+          },
+        ]
       : []),
+    ...(project.extraLinks ?? []).map((link) => ({
+      label: link.label,
+      href: link.href,
+      primary: false,
+    })),
     ...repositories.map((repo) => ({ label: repo.label, href: repo.href, primary: false })),
   ];
 

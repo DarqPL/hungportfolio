@@ -6,6 +6,7 @@ export type NavigationItem = {
 
 export const navigationItems: NavigationItem[] = [
   { label: "Work", href: "/#work" },
+  { label: "Status", href: "/status" },
   { label: "Tools", href: "/tools" },
   { label: "About", href: "/#about" },
   { label: "Stack", href: "/#stack" },

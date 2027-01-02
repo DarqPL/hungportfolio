@@ -217,6 +217,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   Status
                 </dt>
                 <dd className="mt-1 text-foreground">{statusLabels[project.status]}</dd>
+                {project.statusNote ? (
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{project.statusNote}</p>
+                ) : null}
               </div>
               <div>
                 <dt className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">

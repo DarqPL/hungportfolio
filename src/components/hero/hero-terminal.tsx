@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const projectDirs = [
+  { name: "zalo-lich-am", slug: "zalo-lich-am" },
   { name: "learne", slug: "learne" },
   { name: "connection-app", slug: "connection-app" },
   { name: "defi-banking", slug: "defi-banking" },
@@ -8,6 +9,7 @@ const projectDirs = [
 ];
 
 const liveProjects = [
+  { label: "Bot Lịch Âm", href: "https://licham.connection-app.online" },
   { label: "LearnE", href: "https://learne.connection-app.online" },
   { label: "ConnectionApp", href: "https://connection-app-murex.vercel.app" },
   { label: "DeFi Banking", href: "https://defi-banking-ac.vercel.app" },
@@ -77,7 +79,13 @@ export function HeroTerminal() {
           <div className="terminal-line" style={{ animationDelay: "1500ms" }}>
             <p className="text-foreground">
               <span className="text-accent-foreground">$</span>{" "}
-              <span className="text-muted-foreground">~</span> curl -s anhhung.cv/status
+              <span className="text-muted-foreground">~</span> curl -s{" "}
+              <Link
+                href="/status"
+                className="underline decoration-border underline-offset-4 transition-colors hover:text-accent-foreground hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                anhhung.cv/status
+              </Link>
             </p>
             <pre className="mt-1 whitespace-pre-wrap text-muted-foreground">
               {`{

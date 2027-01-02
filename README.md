@@ -18,6 +18,13 @@ npm run dev
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs TypeScript without emitting files.
 
+## Health dashboard
+
+`/status` shows live health for the deployed projects. It is powered by `GET /api/status`, which
+probes each project's public URL server-side, and reads Bot Lịch Âm & Nhắc Giỗ's Gatus checks
+(falling back to its `/actuator/health` endpoint when the status API is unavailable). Health targets
+and status notes live in `src/data/projects.ts`; the probe logic is in `src/lib/health.ts`.
+
 ## Configuration
 
 Set `SITE_URL` (for example `https://anhhung.cv`) in the deployment environment. It defaults to `https://anhhung.cv` when unset.
