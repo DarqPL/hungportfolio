@@ -17,13 +17,35 @@ export type ProjectMetric = {
   label: string;
 };
 
+export type ProjectHealthExpectation = {
+  /** JSON field to inspect in the response body. */
+  field: string;
+  /** Exact expected value. Omit to only require the field to exist. */
+  equals?: string | number | boolean;
+  /** Require the field to be a boolean (either true or false). */
+  type?: "boolean";
+};
+
+export type ProjectHealthCheck = {
+  name: string;
+  group: string;
+  url: string;
+  /**
+   * Defaults to true. A failing critical check marks the project as down;
+   * a failing non-critical check only degrades it.
+   */
+  critical?: boolean;
+  /** When set, the check only passes if the JSON body matches this expectation. */
+  expectJson?: ProjectHealthExpectation;
+};
+
 export type ProjectHealth = {
-  /** URL probed for a simple uptime check. Defaults to liveDemoUrl. */
+  /** Public URL shown on the status dashboard. Defaults to liveDemoUrl or the first check URL. */
   url?: string;
-  /** Public JSON health endpoint used when the status API is unavailable. */
-  healthUrl?: string;
   /** Gatus-compatible status API exposing per-check history. */
   gatusApiUrl?: string;
+  /** Direct probes, used when there is no Gatus API or as its fallback. */
+  checks?: ProjectHealthCheck[];
   /** Human-readable status page. */
   statusPageUrl?: string;
 };
@@ -118,8 +140,15 @@ export const projects: Project[] = [
     ],
     health: {
       url: "https://licham.connection-app.online",
-      healthUrl: "https://licham.connection-app.online/actuator/health",
       gatusApiUrl: "https://statuslicham.connection-app.online/api/v1/endpoints/statuses",
+      checks: [
+        {
+          name: "Health endpoint",
+          group: "Fallback",
+          url: "https://licham.connection-app.online/actuator/health",
+          expectJson: { field: "status", equals: "UP" },
+        },
+      ],
       statusPageUrl: "https://statuslicham.connection-app.online",
     },
     coverImage: {
@@ -190,6 +219,22 @@ export const projects: Project[] = [
       { label: "AI repo", href: "https://github.com/DarqPL/learne-ai" },
     ],
     liveDemoUrl: "https://learne.connection-app.online",
+    health: {
+      url: "https://learne.connection-app.online",
+      checks: [
+        {
+          name: "Web frontend",
+          group: "Frontend",
+          url: "https://learne.connection-app.online",
+        },
+        {
+          name: "Backend API",
+          group: "Backend",
+          url: "https://api.connection-app.online/health",
+          expectJson: { field: "status", equals: "ok" },
+        },
+      ],
+    },
     coverImage: {
       src: "/images/projects/learne.webp",
       alt: "LearnE sign-in page with a purple AI learning panel and login form",
@@ -256,6 +301,22 @@ export const projects: Project[] = [
     ],
     repositoryUrl: "https://github.com/DarqPL/ConnectionApp",
     liveDemoUrl: "https://connection-app-murex.vercel.app",
+    health: {
+      url: "https://connection-app-murex.vercel.app",
+      checks: [
+        {
+          name: "Web frontend",
+          group: "Frontend",
+          url: "https://connection-app-murex.vercel.app",
+        },
+        {
+          name: "Backend API & database",
+          group: "Backend",
+          url: "https://connection-app.online/api/users/username/check?username=healthprobe",
+          expectJson: { field: "available", type: "boolean" },
+        },
+      ],
+    },
     coverImage: {
       src: "/images/projects/connection-app.webp",
       alt: "ConnectionApp sign-in page with an illustration of two people chatting on a phone",
